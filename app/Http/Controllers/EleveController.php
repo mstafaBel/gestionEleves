@@ -6,6 +6,7 @@ use App\Models\Activite;
 use App\Models\Club;
 use App\Models\Eleve;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Redirect;
 
 class EleveController extends Controller
 {
@@ -23,7 +24,8 @@ class EleveController extends Controller
      */
     public function create()
     {
-        //
+        $clubs = Club::all();
+        return view('eleves.create', compact('clubs'));
     }
 
     /**
@@ -36,6 +38,7 @@ class EleveController extends Controller
             'prenom'=>$request->prenom,
             'club_id'=>$request->club_id
         ]);
+        return redirect()->route('eleves.index')->with('success', 'ajout avec succes');
     }
 
     /**

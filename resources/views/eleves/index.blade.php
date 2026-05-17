@@ -1,4 +1,9 @@
 <div>
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
     <h1>List eleves : </h1>
     <table>
         <tr>

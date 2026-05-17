@@ -21,6 +21,11 @@
             <th>date debut</th>
             <th>nombre de jours</th>
         </tr>
+        @php
+
+    $nbrJours = 0;
+
+@endphp
         @foreach ($eleve->activites as $activite )
             <tr>
                 <td>{{$activite->id}}</td>
@@ -28,6 +33,11 @@
                 <td>{{$activite->dateDebut}}</td>
                 <td>{{$activite->nombreJours}}</td>
             </tr>
+           @php
+               $nbrJours += $activite->nombreJours
+           @endphp
         @endforeach
+        
     </table>
+    Nombre total de jours :{{$nbrJours }}
 </div>

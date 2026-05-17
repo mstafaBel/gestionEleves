@@ -16,7 +16,6 @@
             @endforeach
         </select>
         <button type="submit">Modifier</button>
-        <a href="{{ route('eleves.indexπ') }}">Annuler</a>
+        <a href="{{ route('eleves.index') }}">Annuler</a>
     </form>
-    
 </div>
